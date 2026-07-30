@@ -1,14 +1,16 @@
 const books = JSON.parse(localStorage.getItem("booksLibrary")) || [];
 class Book {
-  constructor(author, title, pages) {
+  constructor(author, title, pages,isRead = false) {
     this.id = crypto.randomUUID();
     this.author = author;
     this.title = title;
     this.pages = pages;
+    this.isread=this.isread;
   }
 }
-function addBookToLibrary({ id, author, title, pages }) {
-  books.push({ id, author, title, pages });
+
+function addBookToLibrary(newBook) {
+  books.push(newBook);
   saveTolocal(books);
 }
 
@@ -59,6 +61,16 @@ bookContainer.addEventListener("click", (event) => {
       saveTolocal(books);
     }
   }
+  if (event.target.classList.contains("checkbox-read")) {
+    const bookId = event.target.dataset.id;
+    const targetBook = books.find((book) => book.id === bookId);
+    
+    if (targetBook) {
+      targetBook.isRead = event.target.checked; 
+      saveTolocal(books);
+      displayBook(); 
+    }
+  }
 });
 
 function displayBook() {
@@ -71,6 +83,15 @@ function displayBook() {
         <p>${book.author}</p>
         <span>pages</span>
         <p>${book.pages}</p>
+        <label>
+          <input 
+            class="checkbox-read" 
+            data-id="${book.id}" 
+            type="checkbox"
+            ${book.isRead ? "checked" : ""} 
+          >
+          <p>${book.isRead ? "I have read it" : "I have not read it yet"}</p>
+        </label>
         <button data-id="${book.id}" class="remove-book">remove</button>
       </div>
     `;
