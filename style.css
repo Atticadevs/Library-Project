@@ -1,0 +1,99 @@
+body{
+    margin:0px;
+    padding:0px;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #D8C6B3;
+}
+h1{
+    color:#53131E;
+    margin:5px;
+    margin-top:20px;
+    text-align: center;
+    font-size: 30px;
+}
+#add-book-btn{
+    color:white;
+    background-color:#4B5F75;
+    padding:10px;
+    border:none;
+    border-radius:5px ;
+    text-align: center;
+}
+.books-container{
+    margin-top:20px;
+    max-width:90%;
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(15rem,1fr));
+    gap:15px;
+}
+.book-card{
+    color:#D8C6B3;
+    border:1px solid black;
+    border-radius: 10px;
+    padding:20px;
+    background-color:#53131E;
+}
+.book-card span{
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom:10px;
+}
+.book-card p{
+padding:5px 0px;
+  font-size: 16px;
+  margin-top:0;
+  margin-bottom:10px;
+}
+.book-card button{
+    color:white;
+    padding:5px 10px;
+    background-color:#4B5F75;
+    border:0px;
+    border-radius: 5px;
+}
+#dialogue-card{
+    padding:30px;
+    width:300px;
+    max-width:50%;
+    border:1px solid #53131E;
+    border-radius:10px;
+}
+#dialogue-card p{
+    color:#4B5F75;
+    margin:0px;
+    padding-bottom:10px;
+    font-size: 18px;
+    font-weight:600;
+}
+#dialogue-card input{
+    border:1px solid #D8C6B3;
+    border-radius:5px;
+    padding:5px;
+    width:80%;
+    margin-bottom: 15px;
+
+}
+#dialogue-card div button{
+    margin-top:10px;
+    color:white;
+    padding:10px 15px;
+    border:none;
+    border-radius: 10px;
+    margin-left:10px;
+    background-color: #53131E;
+}
+
+#dialogue-card::backdrop{
+  background-color: rgba(0, 0, 0, 0.2); /* Semi-transparent black */
+  backdrop-filter: blur(1px);
+}
+.empty-input{
+    display:none;
+    font-weight: 500;
+    color:red;
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Your Personal Library</h1>
+    <button id="add-book-btn">Add your book</button>
+    <div class="books-container">
+    </div>
+    <dialog id="dialogue-card" class="dialogue-container">
+      <p>author name</p>
+      <input
+        class="author-name"
+        type="text"
+        placeholder="enter author name"
+        required
+      />
+      <p>title</p>
+      <input
+        class="book-title"
+        type="text"
+        placeholder="enter title"
+        required
+      />
+      <p>pages</p>
+      <input class="book-pages" type="number" required />
+      <p class="empty-input">all fields are requuired please fill or click close</p>
+      <div>
+        <button commandfor="dialogue-card" command="close">cancel</button>
+        <button class="confirm-btn">confirm</button>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
